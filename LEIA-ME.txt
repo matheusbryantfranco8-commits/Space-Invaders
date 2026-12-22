@@ -1,0 +1,38 @@
+SPACE INVADERS V3 | Unity 6000.6.4f1
+
+Extraia para uma pasta nova. No Unity Hub, adicione SpaceInvadersV3,
+onde ficam Assets, Packages e ProjectSettings. Não misture com a V2.
+
+Abra Assets/Scenes/SpaceInvaders.unity. SampleScene é o protótipo antigo.
+Na aba Game, selecione 16:9 e pressione Play no Editor.
+
+CONTROLES
+Clique em Play ou pressione Enter para começar.
+Use A/D ou as setas para mover a nave e Espaço para atirar.
+
+FASES
+Cada formação tem 27 invasores de 10 pontos. Derrote todos para avançar.
+Após a vitória, o jogo carrega a próxima onda em três segundos. Clique
+no botão ou pressione Enter ou Espaço para antecipar a troca de fase.
+Você mantém pontos e vidas restantes. As quatro barreiras são restauradas.
+A formação anda mais rápido e os inimigos disparam com maior frequência
+e velocidade, com limites graduais. O indicador de fase fica no alto.
+Ao perder todas as vidas, clique em Jogar de novo ou pressione Espaço
+ou Enter para recomeçar com três vidas e zero pontos. O recorde permanece.
+
+ALTERAÇÕES
+RoundFlow na câmera controla os resultados e a troca de fase.
+O campo Next Delay define a duração da tela de vitória.
+As artes de resultado usam os títulos de win screen e dead screen.
+CenarioHP desenha as barreiras durante a execução e marca os impactos.
+Os tiros e colisores de ambos os lados têm 70% do tamanho da V2.
+
+TESTE RÁPIDO NO EDITOR
+Fora do modo Play, selecione EnemyManager e altere temporariamente Colunas
+de 9 para 1 no componente EnemyPrefab. Mantenha Linhas em 3. Jogue e
+elimine os três inimigos. Confira o placar de 30 pontos e a chegada à
+fase 2. Pare o teste e restaure Colunas para 9 antes de salvar a cena.
+Para testar a derrota, exponha a nave aos disparos até perder as vidas.
+
+As referências locais e os cálculos de progressão foram conferidos
+fora do Editor. A compilação e a jogabilidade precisam de teste na Unity.
