@@ -46,7 +46,7 @@ A velocidade da formação e a frequência dos disparos aumentam gradualmente. A
 
 ## Menu e pausa
 
-Durante o combate, Esc congela a partida. Para voltar, pressione Esc novamente ou clique em **Continuar**. O menu inicial aceita um link opcional para o Instagram, configurado em `Main Camera → Arcade Menu → Instagram User`.
+Durante o combate, Esc congela a partida. Para voltar, pressione Esc novamente ou clique em **Continuar**. O botão Instagram abre o perfil do desenvolvedor, configurado em `Main Camera → Arcade Menu → Instagram User`.
 
 ## Como o jogo funciona
 
@@ -60,3 +60,9 @@ Durante o combate, Esc congela a partida. Para voltar, pressione Esc novamente o
 ## Créditos
 
 Projeto de estudo inspirado em Space Invaders. Os sprites e as imagens de interface vieram do pacote de terceiros `Space Invaders Assets`. A autoria e a licença de redistribuição do pacote ainda precisam ser confirmadas.
+
+---
+
+**Matheus Junior de Almeida Franco**
+
+[![Instagram de Matheus](https://img.shields.io/badge/Instagram-%408__matheusthwes__-C13584?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/8_matheusthwes_/) [![GitHub de Matheus](https://img.shields.io/badge/GitHub-Matheus-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/matheusbryantfranco8-commits)
