@@ -4,6 +4,15 @@ Projeto de estudo de **Matheus Junior de Almeida Franco** desenvolvido em C# com
 
 Uma formação de 27 invasores se move em grupo. O jogador controla uma nave, desvia dos disparos vermelhos e usa quatro barreiras como cobertura. Cada inimigo destruído vale 10 pontos. Derrubar os 27 rende **270 pontos** e libera a próxima fase.
 
+<p align="center">
+  <img src="docs/imagens/gameplay.webp" width="94%" alt="Partida com 27 invasores, quatro barreiras verdes e três vidas">
+</p>
+<p align="center">
+  <img src="docs/imagens/menu.webp" width="31%" alt="Abertura com o botão Play">
+  <img src="docs/imagens/victory.webp" width="31%" alt="Fase 1 concluída com 270 pontos">
+  <img src="docs/imagens/gameover.webp" width="31%" alt="Game Over com a opção de jogar novamente">
+</p>
+
 ## Progressão
 
 A cada vitória, o jogo exibe a pontuação e o recorde por três segundos. A próxima formação chega com os escudos restaurados. A nave mantém os pontos e as vidas restantes. Quando a última vida acaba, a tela de Game Over permite voltar à fase 1 com três vidas.
@@ -17,16 +26,6 @@ A velocidade da formação e a frequência dos disparos aumentam gradualmente. A
 | 5 | 2,80 | 9,12 |
 | 10 | 3,37 | 9,91 |
 
-<!--
-<p align="center">
-  <img src="docs/imagens/partida.png" width="94%" alt="Partida com a formação de invasores, as barreiras e a nave">
-</p>
-<p align="center">
-  <img src="docs/imagens/menu.png" width="46%" alt="Tela inicial com o botão Play">
-  <img src="docs/imagens/vitoria.png" width="46%" alt="Vitória e passagem de fase">
-</p>
--->
-
 ## Controles
 
 | Ação | Comando |
@@ -34,6 +33,7 @@ A velocidade da formação e a frequência dos disparos aumentam gradualmente. A
 | Iniciar a partida | Enter ou botão Play |
 | Mover a nave | A e D ou setas laterais |
 | Atirar | Espaço |
+| Pausar ou retomar a partida | Esc |
 | Avançar após a vitória | Aguardar 3 segundos, clicar no botão, Enter ou Espaço |
 | Recomeçar após a derrota | Botão Jogar de novo, Enter ou Espaço |
 
@@ -43,6 +43,10 @@ A velocidade da formação e a frequência dos disparos aumentam gradualmente. A
 2. Abra o projeto no Unity 6000.6.4f1 e aguarde a importação dos recursos.
 3. Abra [SpaceInvaders.unity](Assets/Scenes/SpaceInvaders.unity). A cena `SampleScene` contém um protótipo anterior.
 4. Na aba Game, selecione a proporção 16:9 e pressione Play no Editor. Use Enter para começar.
+
+## Menu e pausa
+
+Durante o combate, Esc congela a partida. Para voltar, pressione Esc novamente ou clique em **Continuar**. O menu inicial aceita um link opcional para o Instagram, configurado em `Main Camera → Arcade Menu → Instagram User`.
 
 ## Como o jogo funciona
 

@@ -27,6 +27,7 @@ public sealed class ShipAnimation : MonoBehaviour
 
     void LateUpdate()
     {
+        if (!RoundFlow.Running) return;
         if (stats.hp < lastHealth) flash = .28f;
         lastHealth = stats.hp;
         float axis = Input.GetAxis("Horizontal");

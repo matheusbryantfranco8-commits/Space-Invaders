@@ -15,6 +15,7 @@ public class EnemyMOve : MonoBehaviour
 
     void Update()
     {
+        if (!RoundFlow.Running) return;
         // 1. movimento do grupo
         transform.Translate(Vector3.right * direction * speed * Time.deltaTime);
 

@@ -1,7 +1,7 @@
-SPACE INVADERS V3 | Unity 6000.6.4f1
+SPACE INVADERS V4 | Unity 6000.6.4f1
 
-Extraia para uma pasta nova. No Unity Hub, adicione SpaceInvadersV3,
-onde ficam Assets, Packages e ProjectSettings. Não misture com a V2.
+Extraia para uma pasta nova. No Unity Hub, adicione SpaceInvadersV4,
+onde ficam Assets, Packages e ProjectSettings. Não misture com versões anteriores.
 
 Abra Assets/Scenes/SpaceInvaders.unity. SampleScene é o protótipo antigo.
 Na aba Game, selecione 16:9 e pressione Play no Editor.
@@ -9,6 +9,10 @@ Na aba Game, selecione 16:9 e pressione Play no Editor.
 CONTROLES
 Clique em Play ou pressione Enter para começar.
 Use A/D ou as setas para mover a nave e Espaço para atirar.
+
+Pressione Esc para pausar. Esc ou Continuar retoma a mesma partida.
+O perfil do Instagram pode ser configurado em Main Camera > Arcade Menu
+> Instagram User. O botão só aparece quando esse campo está preenchido.
 
 FASES
 Cada formação tem 27 invasores de 10 pontos. Derrote todos para avançar.

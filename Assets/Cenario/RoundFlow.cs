@@ -7,7 +7,7 @@ public sealed class RoundFlow : MonoBehaviour
     [SerializeField] Texture2D won, lost;
     [SerializeField] Text phaseLabel;
     [SerializeField] float nextDelay = 3f;
-    enum State { Menu, Combat, Victory, Defeat, Loading }
+    enum State { Menu, Combat, Paused, Victory, Defeat, Loading }
     State state;
     static RoundFlow active;
     // O próximo carregamento recria escudos, formação e projéteis do zero.
@@ -65,13 +65,9 @@ public sealed class RoundFlow : MonoBehaviour
         if (Running) active.End(false);
     }
 
-    void End(bool victory)
+    void CreateOverlay(string name, float opacity)
     {
-        state = victory ? State.Victory : State.Defeat;
-        Time.timeScale = 0;
-        shownAt = Time.unscaledTime;
-        PlayerPrefs.Save();
-        var canvas = new GameObject("Resultado", typeof(RectTransform), typeof(Canvas),
+        var canvas = new GameObject(name, typeof(RectTransform), typeof(Canvas),
             typeof(CanvasScaler), typeof(GraphicRaycaster)).GetComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         canvas.sortingOrder = 110;
@@ -83,7 +79,43 @@ public sealed class RoundFlow : MonoBehaviour
         var shade = Box("Fundo", 0, 0, 0);
         shade.anchorMin = Vector2.zero;
         shade.anchorMax = Vector2.one;
-        shade.gameObject.AddComponent<Image>().color = new Color(0, 0, 0, .94f);
+        shade.gameObject.AddComponent<Image>().color = new Color(0, 0, 0, opacity);
+    }
+
+    void PauseGame()
+    {
+        state = State.Paused;
+        Time.timeScale = 0;
+        CreateOverlay("Pausa", .82f);
+        Label("FASE " + stage.ToString("D2"), 130, 20, Color.white);
+        Label("PAUSA", 54, 49, new Color32(255,92,88,255));
+        var face = Box("Continuar", -49, 322, 60).gameObject.AddComponent<Image>();
+        face.color = Color.white;
+        var button = face.gameObject.AddComponent<Button>();
+        button.targetGraphic = face;
+        button.navigation = new Navigation { mode = Navigation.Mode.None };
+        button.onClick.AddListener(ContinueGame);
+        Label("CONTINUAR", -49, 21, Color.black);
+        Label("ESC PARA RETOMAR", -133, 14, Color.white);
+    }
+
+    void ContinueGame()
+    {
+        if (state != State.Paused) return;
+        root.gameObject.SetActive(false);
+        Destroy(root.gameObject);
+        root = null;
+        Time.timeScale = 1;
+        state = State.Combat;
+    }
+
+    void End(bool victory)
+    {
+        state = victory ? State.Victory : State.Defeat;
+        Time.timeScale = 0;
+        shownAt = Time.unscaledTime;
+        PlayerPrefs.Save();
+        CreateOverlay("Resultado", .94f);
         Color accent = victory ? new Color32(102,255,154,255) : new Color32(255,92,88,255);
         Label(victory ? "FASE " + stage.ToString("D2") + " CONCLUÍDA!" : "GAME OVER", 192, 27, accent);
         // Recorta só o título da arte. A instrução original não serve para a próxima fase.
@@ -132,6 +164,11 @@ public sealed class RoundFlow : MonoBehaviour
 
     void Update()
     {
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            if (state == State.Combat) { PauseGame(); return; }
+            if (state == State.Paused) { ContinueGame(); return; }
+        }
         if (state != State.Victory && state != State.Defeat) return;
         SetHint();
         if ((state == State.Victory && Time.unscaledTime - shownAt >= nextDelay) ||
