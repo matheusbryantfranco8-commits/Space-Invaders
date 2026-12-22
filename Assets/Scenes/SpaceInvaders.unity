@@ -533,6 +533,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a669dab40958416b80ac9eb10a35d53e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArcadeMenu
+  instagramUser: "8_matheusthwes_"
   title: {fileID: 2800000, guid: e9c51ee32bc4285469678b3e89630ed3, type: 3}
   play: {fileID: 2800000, guid: cb863f615d2f72e49a449b9aa44477a3, type: 3}
   ship: {fileID: 1082396065}
