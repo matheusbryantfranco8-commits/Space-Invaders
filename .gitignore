@@ -1,0 +1,38 @@
+# Unity
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/MemoryCaptures/
+/Recordings/
+/Assets/_Recovery/
+/Assets/_Recovery.meta
+# Editores e sistema
+.vs/
+.vscode/
+.idea/
+*.csproj
+*.sln
+*.slnx
+*.user
+*.suo
+*.pidb
+*.log
+.DS_Store
+Thumbs.db
+# Pacotes, builds e credenciais
+*.zip
+*.unitypackage
+*.apk
+*.aab
+*.keystore
+*.jks
+.env
+.env.*
+
+# Unity Version Control
+/.plastic/
+/ignore.conf
